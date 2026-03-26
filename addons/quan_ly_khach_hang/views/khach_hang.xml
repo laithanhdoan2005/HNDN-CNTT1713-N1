@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_khach_hang_form" model="ir.ui.view">
+            <field name="name">khach_hang.form</field>
+            <field name="model">khach_hang</field>
+            <field name="arch" type="xml">
+                <form class="o_premium_form">
+                    <header>
+                        <field name="trang_thai" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    <sheet>
+                        <field name="image_1920" widget="image" class="oe_avatar o_premium_avatar" options="{'preview_image': 'image_128'}"/>
+                        <div class="oe_title">
+                            <span class="o_stat_text">Customer Profile</span>
+                            <h1>
+                                <field name="ten_khach_hang" placeholder="Tên khách hàng..."/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Liên hệ" class="o_premium_group">
+                                <field name="ma_khach_hang" readonly="1"/>
+                                <field name="loai_khach_hang" widget="radio" options="{'horizontal': true}"/>
+                                <field name="so_dien_thoai" widget="phone"/>
+                                <field name="email" widget="email"/>
+                            </group>
+                            <group string="Chi tiết" class="o_premium_group">
+                                <field name="nguoi_phu_trach_id"/>
+                                <field name="dia_chi"/>
+                                <field name="ngay_sinh"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Doanh nghiệp" attrs="{'invisible': [('loai_khach_hang', '=', 'ca_nhan')]}" name="corporate">
+                                <group>
+                                    <field name="ma_so_thue"/>
+                                    <field name="website" widget="url"/>
+                                </group>
+                            </page>
+                            <page string="Ghi chú &amp; Phản hồi" name="notes">
+                                <field name="ghi_chu" placeholder="Ghi chú chi tiết về khách hàng..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_khach_hang_kanban" model="ir.ui.view">
+            <field name="name">khach_hang.kanban</field>
+            <field name="model">khach_hang</field>
+            <field name="arch" type="xml">
+                <kanban class="o_premium_kanban" sample="1">
+                    <field name="id"/>
+                    <field name="color"/>
+                    <field name="ten_khach_hang"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_global_click o_premium_card">
+                                <div class="o_dropdown_kanban dropdown">
+                                    <a class="dropdown-toggle o-no-caret btn" role="button" data-toggle="dropdown" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.editable"><a role="menuitem" type="edit" class="dropdown-item">Sửa</a></t>
+                                        <t t-if="widget.deletable"><a role="menuitem" type="delete" class="dropdown-item">Xóa</a></t>
+                                        <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                    </div>
+                                </div>
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_image">
+                                        <img t-att-src="kanban_image('khach_hang', 'image_128', record.id.raw_value)" alt="Contact" class="o_image_64_contain o_premium_avatar"/>
+                                    </div>
+                                    <div class="oe_kanban_details text-center">
+                                        <strong class="o_premium_title"><field name="ten_khach_hang"/></strong>
+                                        <div class="o_premium_subtitle mt-1" t-if="record.email.raw_value"><field name="email"/></div>
+                                        <div class="o_kanban_record_bottom mt-2">
+                                            <div class="oe_kanban_bottom_left">
+                                                <field name="trang_thai" widget="label_selection" options="{'classes': {'tiem_nang': 'default', 'da_lien_he': 'info', 'thanh_cong': 'success', 'that_bai': 'danger'}}"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_khach_hang_tree" model="ir.ui.view">
+            <field name="name">khach_hang.tree</field>
+            <field name="model">khach_hang</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="ma_khach_hang"/>
+                    <field name="ten_khach_hang"/>
+                    <field name="loai_khach_hang"/>
+                    <field name="so_dien_thoai"/>
+                    <field name="email"/>
+                    <field name="ngay_sinh"/>
+                    <field name="trang_thai"/>
+                    <field name="nguoi_phu_trach_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="khach_hang_search">
+            <field name="name">khach_hang.search</field>
+            <field name="model">khach_hang</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="ma_khach_hang"/>
+                    <field name="ten_khach_hang"/>
+                    <field name="so_dien_thoai"/>
+                    <field name="email"/>
+                    <filter string="Cá nhân" name="ca_nhan" domain="[('loai_khach_hang', '=', 'ca_nhan')]"/>
+                    <filter string="Doanh nghiệp" name="doanh_nghiep" domain="[('loai_khach_hang', '=', 'doanh_nghiep')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Loại khách hàng" name="group_loai" context="{'group_by': 'loai_khach_hang'}"/>
+                        <filter string="Trạng thái" name="group_trang_thai" context="{'group_by': 'trang_thai'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_khach_hang" model="ir.actions.act_window">
+            <field name="name">Khách hàng</field>
+            <field name="res_model">khach_hang</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+    </data>
+</odoo>

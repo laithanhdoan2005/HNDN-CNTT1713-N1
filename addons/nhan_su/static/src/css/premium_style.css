@@ -1,0 +1,71 @@
+/* Premium & Creative UI Styling for Odoo Modules */
+
+/* Glassmorphism Effect for Kanban Cards */
+.o_premium_card {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease-in-out !important;
+    overflow: hidden;
+}
+
+.o_premium_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Vibrant Gradients for Ribbons and Titles */
+.o_premium_title {
+    color: #2c3e50 !important;
+    font-weight: 700 !important;
+    background: linear-gradient(45deg, #3498db, #2c3e50);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.o_premium_subtitle {
+    color: #7f8c8d !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Avatar Styling */
+.o_premium_avatar {
+    border-radius: 50% !important;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Form View Improvements */
+.o_premium_form .o_form_sheet {
+    max-width: 1000px !important;
+    margin: 20px auto !important;
+    border-radius: 15px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08) !important;
+    border: none !important;
+}
+
+.o_premium_group {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+/* Chatter Styling */
+.oe_chatter {
+    max-width: 1000px !important;
+    margin: 0 auto !important;
+    background: transparent !important;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .o_premium_form .o_form_sheet {
+        margin: 10px !important;
+    }
+}

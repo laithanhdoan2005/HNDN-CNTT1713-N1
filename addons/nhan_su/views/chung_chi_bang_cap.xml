@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_chung_chi_bang_cap_tree" model="ir.ui.view">
+            <field name="name">chung_chi_bang_cap.tree</field>
+            <field name="model">chung_chi_bang_cap</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nhan_vien_id"/>
+                    <field name="name"/>
+                    <field name="loai_chung_chi"/>
+                    <field name="ngay_cap"/>
+                    <field name="noi_cap"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_chung_chi_bang_cap" model="ir.actions.act_window">
+            <field name="name">Chứng chỉ &amp; Bằng cấp</field>
+            <field name="res_model">chung_chi_bang_cap</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

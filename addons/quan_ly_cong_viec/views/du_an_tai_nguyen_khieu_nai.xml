@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Du An Form View -->
+        <record id="view_du_an_form" model="ir.ui.view">
+            <field name="name">du_an.form</field>
+            <field name="model">du_an</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_bat_dau" string="Bắt đầu" type="object" class="btn-primary" attrs="{'invisible': [('trang_thai', '!=', 'ke_hoach')]}"/>
+                        <button name="action_gui_xac_nhan" string="Gửi xác nhận" type="object" class="btn-info" attrs="{'invisible': [('trang_thai', '!=', 'dang_tien_hanh')]}"/>
+                        <button name="action_hoan_thanh" string="Xác nhận hoàn thành" type="object" class="btn-success" attrs="{'invisible': [('trang_thai', '!=', 'cho_xac_nhan')]}"/>
+                        <button name="action_huy" string="Hủy" type="object" class="btn-secondary" attrs="{'invisible': [('trang_thai', 'in', ['hoan_thanh', 'huy'])]}"/>
+                        <field name="trang_thai" widget="statusbar" statusbar_visible="ke_hoach,dang_tien_hanh,cho_xac_nhan,hoan_thanh"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Hoàn thành" bg_color="bg-success" attrs="{'invisible': [('trang_thai', '!=', 'hoan_thanh')]}"/>
+                        <widget name="web_ribbon" title="Hủy bỏ" bg_color="bg-danger" attrs="{'invisible': [('trang_thai', '!=', 'huy')]}"/>
+                        <div class="oe_title">
+                            <label for="ten_du_an" class="oe_edit_only"/>
+                            <h1>
+                                <field name="ten_du_an" placeholder="Tên dự án..."/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Thông tin dự án">
+                                <field name="ma_du_an"/>
+                                <field name="khach_hang_id"/>
+                                <field name="phong_ban_id"/>
+                                <field name="nguoi_phu_trach_id"/>
+                            </group>
+                            <group string="Thời gian &amp; Ngân sách">
+                                <field name="ngay_bat_dau"/>
+                                <field name="ngay_ket_thuc"/>
+                                <field name="ngan_sach" widget="monetary"/>
+                                <field name="chi_phi_thuc_te" widget="monetary"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Công việc &amp; Tài nguyên">
+                                <group string="Công việc liên quan">
+                                    <field name="cong_viec_ids" nolabel="1">
+                                        <tree>
+                                            <field name="ma_cong_viec"/>
+                                            <field name="tieu_de"/>
+                                            <field name="nguoi_thuc_hien_id"/>
+                                            <field name="trang_thai" widget="badge" decoration-info="trang_thai == 'dang_thuc_hien'" decoration-success="trang_thai == 'hoan_thanh'"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                                <group string="Tài nguyên dự án">
+                                    <field name="tai_nguyen_ids" nolabel="1">
+                                        <tree editable="bottom">
+                                            <field name="ten_tai_nguyen"/>
+                                            <field name="loai_tai_nguyen"/>
+                                            <field name="so_luong"/>
+                                            <field name="trang_thai"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </page>
+                            <page string="Mô tả &amp; Ghi chú">
+                                <field name="mo_ta" placeholder="Mô tả chi tiết dự án..."/>
+                                <field name="ghi_chu" placeholder="Ghi chú thêm..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_du_an_kanban" model="ir.ui.view">
+            <field name="name">du_an.kanban</field>
+            <field name="model">du_an</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="trang_thai" class="o_kanban_small_column" sample="1">
+                    <field name="color"/>
+                    <field name="trang_thai"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="{{!selection_mode ? 'oe_kanban_color_' + kanban_getcolor(record.color.raw_value) : ''}} oe_kanban_card oe_kanban_global_click">
+                                <div class="o_dropdown_kanban dropdown">
+                                    <a class="dropdown-toggle o-no-caret btn" role="button" data-toggle="dropdown" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.editable"><a role="menuitem" type="edit" class="dropdown-item">Sửa</a></t>
+                                        <t t-if="widget.deletable"><a role="menuitem" type="delete" class="dropdown-item">Xóa</a></t>
+                                        <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                    </div>
+                                </div>
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title"><field name="ten_du_an"/></strong>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <field name="khach_hang_id"/>
+                                        <br/>
+                                        <span class="text-muted"><field name="ma_du_an"/></span>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <field name="trang_thai" widget="label_selection" options="{'classes': {'ke_hoach': 'default', 'dang_tien_hanh': 'info', 'hoan_thanh': 'success'}}"/>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <img t-att-src="kanban_image('nhan_vien', 'image_128', record.nguoi_phu_trach_id.raw_value)" t-att-title="record.nguoi_phu_trach_id.value" t-att-alt="record.nguoi_phu_trach_id.value" class="oe_kanban_avatar"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_du_an_tree" model="ir.ui.view">
+            <field name="name">du_an.tree</field>
+            <field name="model">du_an</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="trang_thai == 'hoan_thanh'" decoration-info="trang_thai == 'dang_tien_hanh'" decoration-danger="trang_thai == 'huy'">
+                    <field name="ma_du_an"/>
+                    <field name="ten_du_an"/>
+                    <field name="khach_hang_id"/>
+                    <field name="phong_ban_id"/>
+                    <field name="nguoi_phu_trach_id"/>
+                    <field name="ngay_bat_dau"/>
+                    <field name="ngay_ket_thuc"/>
+                    <field name="ngan_sach"/>
+                    <field name="trang_thai"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_du_an" model="ir.actions.act_window">
+            <field name="name">Dự án</field>
+            <field name="res_model">du_an</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+
+        <!-- Tai Nguyen Du An Form View -->
+        <record id="view_tai_nguyen_du_an_form" model="ir.ui.view">
+            <field name="name">tai_nguyen_du_an.form</field>
+            <field name="model">tai_nguyen_du_an</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group string="Thông tin tài nguyên">
+                                <field name="du_an_id"/>
+                                <field name="ten_tai_nguyen"/>
+                                <field name="loai_tai_nguyen"/>
+                            </group>
+                            <group string="Chi tiết">
+                                <field name="nhan_vien_id" attrs="{'invisible': [('loai_tai_nguyen', '!=', 'nhan_luc')]}"/>
+                                <field name="so_luong"/>
+                                <field name="gia_tri"/>
+                                <field name="trang_thai"/>
+                            </group>
+                        </group>
+                        <group string="Thời gian sử dụng">
+                            <field name="ngay_bat_dau"/>
+                            <field name="ngay_ket_thuc"/>
+                        </group>
+                        <group string="Ghi chú">
+                            <field name="ghi_chu" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_tai_nguyen_du_an_tree" model="ir.ui.view">
+            <field name="name">tai_nguyen_du_an.tree</field>
+            <field name="model">tai_nguyen_du_an</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="du_an_id"/>
+                    <field name="ten_tai_nguyen"/>
+                    <field name="loai_tai_nguyen"/>
+                    <field name="so_luong"/>
+                    <field name="gia_tri"/>
+                    <field name="trang_thai"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_tai_nguyen_du_an" model="ir.actions.act_window">
+            <field name="name">Tài nguyên dự án</field>
+            <field name="res_model">tai_nguyen_du_an</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Xu Ly Khieu Nai Form View -->
+        <record id="view_xu_ly_khieu_nai_form" model="ir.ui.view">
+            <field name="name">xu_ly_khieu_nai.form</field>
+            <field name="model">xu_ly_khieu_nai</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_bat_dau_xu_ly" string="Bắt đầu xử lý" type="object" class="btn-primary" attrs="{'invisible': [('trang_thai', '!=', 'moi')]}"/>
+                        <button name="action_phan_hoi" string="Phản hồi" type="object" class="btn-info" attrs="{'invisible': [('trang_thai', '!=', 'dang_xu_ly')]}"/>
+                        <button name="action_hoan_thanh" string="Hoàn thành" type="object" class="btn-success" attrs="{'invisible': [('trang_thai', '!=', 'da_phan_hoi')]}"/>
+                        <button name="action_tu_choi" string="Từ chối" type="object" class="btn-secondary"/>
+                        <field name="trang_thai" widget="statusbar" statusbar_visible="moi,dang_xu_ly,da_phan_hoi,hoan_thanh"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Hoàn thành" bg_color="bg-success" attrs="{'invisible': [('trang_thai', '!=', 'hoan_thanh')]}"/>
+                        <widget name="web_ribbon" title="Từ chối" bg_color="bg-danger" attrs="{'invisible': [('trang_thai', '!=', 'tu_choi')]}"/>
+                        <div class="oe_title">
+                            <label for="tieu_de_khieu_nai" class="oe_edit_only"/>
+                            <h1>
+                                <field name="tieu_de_khieu_nai" placeholder="Tiêu đề khiếu nại..."/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Thông tin khiếu nại">
+                                <field name="ma_khieu_nai"/>
+                                <field name="khach_hang_id"/>
+                                <field name="loai_khieu_nai"/>
+                                <field name="muc_do_uu_tien" widget="priority"/>
+                            </group>
+                            <group string="Thời gian &amp; Phụ trách">
+                                <field name="ngay_khieu_nai"/>
+                                <field name="nguoi_xu_ly_id"/>
+                                <field name="ngay_xu_ly"/>
+                                <field name="ngay_ket_thuc"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Chi tiết nội dung">
+                                <field name="noi_dung_khieu_nai" placeholder="Mô tả khiếu nại của khách hàng..."/>
+                            </page>
+                            <page string="Xử lý &amp; Phản hồi">
+                                <group>
+                                    <field name="giai_phap" placeholder="Giải pháp đề xuất..."/>
+                                    <field name="phan_hoi_xu_ly" placeholder="Phản hồi cho khách hàng..."/>
+                                    <field name="ket_qua" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="so_tien_boi_thuong" widget="monetary" attrs="{'invisible': [('ket_qua', 'not in', ['chap_nhan', 'phan_nua'])]}"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_xu_ly_khieu_nai_kanban" model="ir.ui.view">
+            <field name="name">xu_ly_khieu_nai.kanban</field>
+            <field name="model">xu_ly_khieu_nai</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="trang_thai" class="o_kanban_small_column" sample="1">
+                    <field name="color"/>
+                    <field name="trang_thai"/>
+                    <field name="muc_do_uu_tien"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="{{!selection_mode ? 'oe_kanban_color_' + kanban_getcolor(record.color.raw_value) : ''}} oe_kanban_card oe_kanban_global_click">
+                                <div class="o_dropdown_kanban dropdown">
+                                    <a class="dropdown-toggle o-no-caret btn" role="button" data-toggle="dropdown" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.editable"><a role="menuitem" type="edit" class="dropdown-item">Sửa</a></t>
+                                        <t t-if="widget.deletable"><a role="menuitem" type="delete" class="dropdown-item">Xóa</a></t>
+                                        <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                    </div>
+                                </div>
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title"><field name="tieu_de_khieu_nai"/></strong>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <field name="khach_hang_id"/>
+                                        <br/>
+                                        <field name="loai_khieu_nai"/>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <field name="muc_do_uu_tien" widget="priority"/>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <field name="trang_thai" widget="label_selection" options="{'classes': {'moi': 'default', 'dang_xu_ly': 'info', 'hoan_thanh': 'success', 'tu_choi': 'danger'}}"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_xu_ly_khieu_nai_tree" model="ir.ui.view">
+            <field name="name">xu_ly_khieu_nai.tree</field>
+            <field name="model">xu_ly_khieu_nai</field>
+            <field name="arch" type="xml">
+                <tree decoration-danger="muc_do_uu_tien == 'rat_cao'" decoration-warning="muc_do_uu_tien == 'cao'" decoration-success="trang_thai == 'hoan_thanh'" decoration-muted="trang_thai == 'tu_choi'">
+                    <field name="ma_khieu_nai"/>
+                    <field name="tieu_de_khieu_nai"/>
+                    <field name="khach_hang_id"/>
+                    <field name="loai_khieu_nai"/>
+                    <field name="muc_do_uu_tien"/>
+                    <field name="ngay_khieu_nai"/>
+                    <field name="trang_thai"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_xu_ly_khieu_nai" model="ir.actions.act_window">
+            <field name="name">Xử lý khiếu nại</field>
+            <field name="res_model">xu_ly_khieu_nai</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+    </data>
+</odoo>

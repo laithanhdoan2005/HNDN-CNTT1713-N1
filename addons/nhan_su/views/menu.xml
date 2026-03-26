@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="menu_root"
+            name="Quản lý nhân sự"
+            sequence="0"/>
+          
+        <menuitem name="Nhân viên" 
+            id="menu_nhan_vien" 
+            parent="menu_root" 
+            sequence="1"
+            action="action_nhan_vien"
+        />
+
+        <menuitem name="Phòng ban" 
+            id="menu_phong_ban" 
+            parent="menu_root" 
+            sequence="2"
+            action="action_phong_ban"
+        />
+
+        <menuitem name="Chức vụ" 
+            id="menu_chuc_vu" 
+            parent="menu_root" 
+            sequence="3"
+            action="action_chuc_vu"
+        />
+
+        <menuitem name="Khác" 
+            id="menu_khac" 
+            parent="menu_root" 
+            sequence="10"
+        />
+
+        <menuitem name="Lịch sử công tác" 
+            id="menu_lich_su_cong_tac" 
+            parent="menu_khac" 
+            sequence="1"
+            action="action_lich_su_cong_tac"
+        />
+
+        <menuitem name="Chứng chỉ &amp; Bằng cấp" 
+            id="menu_chung_chi_bang_cap" 
+            parent="menu_khac" 
+            sequence="2"
+            action="action_chung_chi_bang_cap"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_chatbot_noiquy_chat" model="ir.actions.act_window">
+            <field name="name">Chatbot Hỏi Đáp</field>
+            <field name="res_model">chatbot.noiquy.chat</field>
+            <field name="view_mode">form,tree</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Hỏi Chatbot bất cứ câu hỏi nào về nội quy công ty! 🤖
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_chatbot_root" name="Chatbot" sequence="100" web_icon="nhan_su,static/description/icon.png"/>
+        <menuitem id="menu_chatbot_chat" name="Hỏi Chatbot" parent="menu_chatbot_root" action="action_chatbot_noiquy_chat" sequence="10"/>
+
+        <record id="view_chatbot_form" model="ir.ui.view">
+            <field name="name">chatbot.noiquy.chat.form</field>
+            <field name="model">chatbot.noiquy.chat</field>
+            <field name="arch" type="xml">
+                <form string="Chatbot Hỏi Đáp" class="o_premium_form">
+                    <header>
+                        <button name="action_ask" type="object" string="🚀 AI Query" class="btn-primary" icon="fa-paper-plane" style="background: linear-gradient(45deg, #3498db, #2980b9); border: none;"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <span class="o_stat_text" style="color: #3498db; font-weight: bold;">Cyber-Assistant v2.0</span>
+                            <h1 class="o_premium_title">Trợ lý Thông minh 🤖</h1>
+                        </div>
+                        <group class="o_premium_group">
+                            <field name="question" string="Hệ thống đang nghe..." placeholder="Nhập câu hỏi tại đây..." required="1" class="oe_inline"/>
+                        </group>
+                        <notebook attrs="{'invisible': [('answer', '=', False), ('last_error', '=', False)]}">
+                            <page string="Phản hồi từ AI" name="response">
+                                <div class="o_premium_card p-4 mt-2" attrs="{'invisible': [('answer', '=', False)]}" style="border-left: 5px solid #3498db;">
+                                    <h4 style="color: #2c3e50;"><i class="fa fa-terminal mr-2"/> KẾT QUẢ TRẢ LỜI:</h4>
+                                    <hr/>
+                                    <field name="answer" widget="html" options="{'style-inline': true}"/>
+                                </div>
+                                <div class="alert alert-danger mt-3" role="alert" attrs="{'invisible': [('last_error', '=', False)]}">
+                                    <i class="fa fa-warning mr-2"/> <strong>Hệ thống lỗi: </strong> <field name="last_error" readonly="1"/>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_chatbot_tree" model="ir.ui.view">
+            <field name="name">chatbot.noiquy.chat.tree</field>
+            <field name="model">chatbot.noiquy.chat</field>
+            <field name="arch" type="xml">
+                <tree string="Lịch sử hỏi đáp">
+                    <field name="create_date" string="Thời gian"/>
+                    <field name="question"/>
+                    <field name="answer"/>
+                </tree>
+            </field>
+        </record>
+    </data>
+</odoo>
